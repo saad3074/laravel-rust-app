@@ -1,34 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="https://laravel.com/rust" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-## About Laravel
+A [Laravel for Rust](https://laravel.com/rust) application with an Inertia, React, and TypeScript frontend. It includes a public product catalog: list, create, show, edit, and delete products, each with one to four images.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Getting started
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+Install Rust, Node.js, and the [Laravel CLI](https://laravel.com/rust/docs/installation), then point `.env` at a PostgreSQL database. Create the tables and start the app:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```shell
+laravel migrate
+laravel dev
+```
 
-## Learning Laravel
+`laravel dev` starts the web server, a queue worker, and Vite together. Saving Rust files, `Cargo.toml`, or `.env` rebuilds and restarts the server. Frontend edits hot-reload.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The welcome page links to the catalog at [/products](http://127.0.0.1:8000/products).
 
-## Code of Conduct
+Run a single process on its own with `npm run dev:server`, `npm run dev:queue`, or `npm run dev:vite`. Application commands such as `laravel route:list` go through the Laravel CLI.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Product catalog
 
-## Security Vulnerabilities
+The catalog is public. This app does not ship login pages yet.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Action | Method | URI |
+| --- | --- | --- |
+| List | `GET` | `/products` |
+| Create form | `GET` | `/products/create` |
+| Store | `POST` | `/products` |
+| Show | `GET` | `/products/{product}` |
+| Edit form | `GET` | `/products/{product}/edit` |
+| Update | `PUT`, `PATCH` | `/products/{product}` |
+| Delete | `DELETE` | `/products/{product}` |
 
-## License
+A product has a name, an optional description, a price with up to two decimal places, and between one and four images. Each image must be a JPEG, PNG, GIF, WebP, or BMP of at most 2 MB. Uploads are stored on the `public` disk under `products/` and served from `/storage`. Editing can add images and remove existing ones, and a product always keeps at least one image. Deleting a product removes its image files.
+
+| Piece | Location |
+| --- | --- |
+| Handlers | `src/http/handlers/products.rs` |
+| Routes | `src/routes/web.rs` |
+| Model | `src/models/product.rs` |
+| Migrations | `database/migrations/` |
+| Pages | `resources/js/pages/Products/` |
+
+## Tests
+
+```shell
+cargo test --test products
+```
+
+## Framework
+
+Laravel for Rust documentation lives at [laravel.com/rust/docs](https://laravel.com/rust/docs). Local development is covered in the [development guide](https://laravel.com/rust/docs/development).
 
 Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
