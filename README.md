@@ -1,6 +1,30 @@
 <p align="center"><a href="https://laravel.com/rust" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-A [Laravel for Rust](https://laravel.com/rust) application with an Inertia, React, and TypeScript frontend. It includes a public product catalog: list, create, show, edit, and delete products, each with one to four images.
+# Laravel Rust Products CRUD
+
+A public CRUD application for managing products with [Laravel for Rust](https://laravel.com/rust).
+
+## Technologies
+
+- Laravel for Rust
+- Rust
+- Inertia
+- React
+- TypeScript
+- PostgreSQL
+
+## Features
+
+- Create products
+- Read product details
+- Update products
+- Delete products
+- Product images
+- Product management pages
+
+## Tags
+
+`#Laravel` `#Rust` `#CRUD` `#Products` `#OpenSource`
 
 ## Getting started
 
